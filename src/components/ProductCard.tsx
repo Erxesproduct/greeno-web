@@ -1,8 +1,7 @@
 'use client';
 
-import Image from 'next/image';
-import { ShoppingBag, Eye, Truck, Store } from 'lucide-react';
-import { Product } from '@/data/catalog';
+import { ShoppingBag, Eye } from 'lucide-react';
+import { Product, getDiscountPercent } from '@/data/catalog';
 import { useStore } from '@/context/StoreContext';
 import { formatMNT } from '@/lib/erxes';
 
@@ -13,37 +12,27 @@ interface ProductCardProps {
 
 export function ProductCard({ product, onQuickView }: ProductCardProps) {
   const { locale, addToCart } = useStore();
+  const discount = getDiscountPercent(product);
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#d8e2d2] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#d8e2d2] bg-white shadow-xs transition hover:-translate-y-0.5 hover:shadow-md">
       <div
         onClick={() => onQuickView(product)}
-        className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-[#ebf1e6]"
+        className="relative aspect-[4/3.6] cursor-pointer overflow-hidden bg-[#ebf1e6]"
       >
-        <Image
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
           src={product.image}
           alt={product.name[locale]}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition duration-500 group-hover:scale-105"
+          loading="lazy"
+          className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
         />
 
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-          <span className="rounded-full bg-[#132a1e]/90 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
-            {product.durationDays} {locale === 'mn' ? 'ӨДӨР' : 'DAYS'}
+        {discount && (
+          <span className="absolute left-3 top-3 rounded-full bg-[#e08a2b] px-2.5 py-0.5 text-[11px] font-extrabold text-white shadow-xs">
+            -{discount}%
           </span>
-          {product.pickupOnly ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#e08a2b] px-2.5 py-1 text-[11px] font-bold text-white">
-              <Store className="h-3 w-3" />
-              {locale === 'mn' ? 'Заалаар авах' : 'Cafe Pickup'}
-            </span>
-          ) : (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#2d7a4f] px-2.5 py-1 text-[11px] font-bold text-white">
-              <Truck className="h-3 w-3" />
-              {locale === 'mn' ? 'Хүргэлттэй' : 'Delivery'}
-            </span>
-          )}
-        </div>
+        )}
 
         <button
           type="button"
@@ -51,46 +40,37 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
             e.stopPropagation();
             onQuickView(product);
           }}
-          className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-[#132a1e] opacity-0 shadow-sm transition group-hover:opacity-100"
+          className="absolute right-3 top-3 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#132a1e] shadow-xs transition hover:bg-[#132a1e] hover:text-white"
+          aria-label={locale === 'mn' ? 'Дэлгэрэнгүй' : 'Quick view'}
         >
-          <Eye className="h-3.5 w-3.5" />
-          {locale === 'mn' ? 'Дэлгэрэнгүй' : 'Details'}
+          <Eye className="h-4 w-4" />
         </button>
       </div>
 
       <div className="flex flex-1 flex-col p-4">
-        <div className="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wide text-[#4f725d]">
-          <span>
-            {product.category === 'detox-life' ? 'Detox-Life' : locale === 'mn' ? 'Жүүсний хөтөлбөр' : 'Juice Program'}
-          </span>
-          <span>SKU: {product.sku}</span>
-        </div>
-
         <h3
           onClick={() => onQuickView(product)}
-          className="mt-1.5 cursor-pointer text-base font-extrabold leading-snug text-[#132a1e] group-hover:text-[#2d7a4f]"
+          className="line-clamp-2 cursor-pointer text-sm font-bold text-[#132a1e] group-hover:text-[#2d7a4f]"
         >
           {product.name[locale]}
         </h3>
 
-        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#4f6758]">
-          {product.shortNote[locale]}
-        </p>
-
-        <div className="mt-auto flex items-end justify-between gap-3 pt-4">
+        <div className="mt-auto flex items-end justify-between gap-2 pt-3">
           <div>
-            <div className="text-lg font-extrabold text-[#132a1e]">
+            <p className="text-base font-extrabold text-[#132a1e]">
               {formatMNT(product.priceMnt)}
-            </div>
-            <div className="text-[11px] text-[#557461]">
-              {locale === 'mn' ? `Үлдэгдэл: ${product.stock} багц` : `In stock: ${product.stock}`}
-            </div>
+            </p>
+            {product.originalPriceMnt && (
+              <p className="text-xs text-slate-400 line-through">
+                {formatMNT(product.originalPriceMnt)}
+              </p>
+            )}
           </div>
 
           <button
             type="button"
             onClick={() => addToCart(product, 1)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#2d7a4f] px-3.5 py-2.5 text-xs font-bold text-white transition hover:bg-[#215e3b]"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#132a1e] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#2d7a4f]"
           >
             <ShoppingBag className="h-3.5 w-3.5" />
             {locale === 'mn' ? 'Сагслах' : 'Add'}

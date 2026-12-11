@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import {
   X,
@@ -156,7 +155,7 @@ export function CartCheckoutDrawer() {
                 {step === 'payment' && (locale === 'mn' ? 'QPay төлбөр' : 'QPay Checkout')}
                 {step === 'receipt' && (locale === 'mn' ? 'Захиалга баталгаажлаа' : 'Order Confirmed')}
               </h2>
-              <p className="text-[11px] text-[#9bc4aa]">Greeno · erxes 3.0 Checkout</p>
+              <p className="text-[11px] text-[#9bc4aa]">Greeno · QPay &amp; eBarimt</p>
             </div>
           </div>
 
@@ -263,13 +262,12 @@ export function CartCheckoutDrawer() {
                         key={product.id}
                         className="flex gap-3 rounded-2xl border border-[#dce6d7] bg-white p-3"
                       >
-                        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-[#ebf1e6]">
-                          <Image
+                        <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-[#ebf1e6]">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
                             src={product.image}
                             alt={product.name[locale]}
-                            fill
-                            sizes="80px"
-                            className="object-cover"
+                            className="h-full w-full object-cover"
                           />
                         </div>
                         <div className="flex flex-1 flex-col">
