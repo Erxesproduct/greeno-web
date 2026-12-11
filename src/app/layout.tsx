@@ -1,6 +1,10 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
+import { StoreProvider } from '@/context/StoreContext';
+import { SiteHeader } from '@/components/SiteHeader';
+import { SiteFooter } from '@/components/SiteFooter';
+import { CartCheckoutDrawer } from '@/components/CartCheckoutDrawer';
 
 const inter = Inter({
   subsets: ['latin', 'cyrillic'],
@@ -22,7 +26,12 @@ export default function RootLayout({
   return (
     <html lang="mn">
       <body className={`${inter.className} min-h-screen antialiased`}>
-        {children}
+        <StoreProvider>
+          <SiteHeader />
+          <main>{children}</main>
+          <SiteFooter />
+          <CartCheckoutDrawer />
+        </StoreProvider>
       </body>
     </html>
   );
