@@ -6,9 +6,9 @@
   --gr-emerald: #2d7a4f;
   --gr-emerald-dark: #215e3b;
   --gr-citrus: #e08a2b;
-  --gr-oat: #f6f8f4;
-  --gr-sage: #ebf1e6;
-  --gr-border: #d8e2d2;
+  --gr-oat: #f2f5ee;
+  --gr-sage: #e4ede0;
+  --gr-border: #d2e0cb;
 }
 
 html {
@@ -16,34 +16,53 @@ html {
 }
 
 body {
-  background-color: var(--gr-oat);
+  background-color: #f1f5ec;
   background-image:
-    radial-gradient(920px circle at 0% 0%, rgba(45, 122, 79, 0.08), transparent 56%),
-    radial-gradient(820px circle at 100% 16%, rgba(224, 138, 43, 0.07), transparent 55%),
-    radial-gradient(rgba(19, 42, 30, 0.05) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 26px 26px;
+    radial-gradient(900px circle at 6% 4%, rgba(45, 122, 79, 0.16), transparent 52%),
+    radial-gradient(820px circle at 94% 16%, rgba(224, 138, 43, 0.14), transparent 50%),
+    radial-gradient(760px circle at 14% 58%, rgba(88, 196, 134, 0.12), transparent 52%),
+    radial-gradient(900px circle at 88% 82%, rgba(29, 63, 45, 0.12), transparent 55%),
+    url("data:image/svg+xml,%3Csvg width='84' height='84' viewBox='0 0 84 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%231d3f2d' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M42 12 C52 24 52 40 42 52 C32 40 32 24 42 12 Z'/%3E%3Cpath d='M42 18 L42 52'/%3E%3Ccircle cx='12' cy='70' r='2.2' fill='%232d7a4f' fill-opacity='0.08' stroke='none'/%3E%3Ccircle cx='72' cy='14' r='1.8' fill='%23e08a2b' fill-opacity='0.12' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-attachment: fixed, fixed, fixed, fixed, scroll;
   color: var(--gr-forest);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 .gr-hero-surface {
   background:
-    radial-gradient(580px circle at 10% 14%, rgba(62, 168, 108, 0.28), transparent 58%),
-    radial-gradient(500px circle at 90% 86%, rgba(224, 138, 43, 0.2), transparent 55%),
-    linear-gradient(135deg, #0e2218 0%, #153324 52%, #1d4430 100%);
+    radial-gradient(600px circle at 10% 14%, rgba(88, 196, 134, 0.3), transparent 56%),
+    radial-gradient(520px circle at 90% 86%, rgba(224, 138, 43, 0.24), transparent 54%),
+    linear-gradient(135deg, #0d2117 0%, #153626 50%, #1f4b35 100%);
 }
 
 .gr-hero-grid {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 36px 36px;
 }
 
-.gr-band-sage {
+.gr-band-deals {
   background:
-    radial-gradient(700px circle at 90% 10%, rgba(45, 122, 79, 0.09), transparent 55%),
-    linear-gradient(180deg, rgba(235, 241, 230, 0.8) 0%, rgba(246, 248, 244, 0.94) 100%);
+    radial-gradient(640px circle at 8% 15%, rgba(224, 138, 43, 0.14), transparent 55%),
+    radial-gradient(680px circle at 92% 85%, rgba(45, 122, 79, 0.14), transparent 55%),
+    linear-gradient(180deg, rgba(232, 241, 227, 0.92) 0%, rgba(244, 247, 239, 0.94) 100%);
+}
+
+.gr-suggested-surface {
+  background:
+    radial-gradient(520px circle at 0% 0%, rgba(126, 226, 168, 0.22), transparent 55%),
+    radial-gradient(480px circle at 100% 100%, rgba(243, 181, 102, 0.22), transparent 55%),
+    linear-gradient(135deg, #122b1e 0%, #1b3f2d 55%, #23523b 100%);
+}
+
+/* Hide scrollbars cleanly on horizontal carousels */
+.gr-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.gr-no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes grFadeUp {
@@ -57,6 +76,19 @@ body {
   }
 }
 
+@keyframes grFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.03);
+  }
+}
+
 .animate-gr-fade {
   animation: grFadeUp 0.45s ease-out both;
+}
+
+.animate-gr-float {
+  animation: grFloat 7s ease-in-out infinite;
 }
