@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  --gr-forest: #132a1e;
+  --gr-forest-mid: #1d3f2d;
+  --gr-emerald: #2d7a4f;
+  --gr-emerald-dark: #215e3b;
+  --gr-citrus: #e08a2b;
+  --gr-oat: #f6f8f4;
+  --gr-sage: #ebf1e6;
+  --gr-border: #d8e2d2;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--gr-oat);
+  background-image:
+    radial-gradient(920px circle at 0% 0%, rgba(45, 122, 79, 0.08), transparent 56%),
+    radial-gradient(820px circle at 100% 16%, rgba(224, 138, 43, 0.07), transparent 55%),
+    radial-gradient(rgba(19, 42, 30, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+  color: var(--gr-forest);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.gr-hero-surface {
+  background:
+    radial-gradient(580px circle at 10% 14%, rgba(62, 168, 108, 0.28), transparent 58%),
+    radial-gradient(500px circle at 90% 86%, rgba(224, 138, 43, 0.2), transparent 55%),
+    linear-gradient(135deg, #0e2218 0%, #153324 52%, #1d4430 100%);
+}
+
+.gr-hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.gr-band-sage {
+  background:
+    radial-gradient(700px circle at 90% 10%, rgba(45, 122, 79, 0.09), transparent 55%),
+    linear-gradient(180deg, rgba(235, 241, 230, 0.8) 0%, rgba(246, 248, 244, 0.94) 100%);
+}
+
+@keyframes grFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-gr-fade {
+  animation: grFadeUp 0.45s ease-out both;
+}
